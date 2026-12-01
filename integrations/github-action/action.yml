@@ -1,0 +1,69 @@
+name: 'BotsRated Guard'
+description: >-
+  Fail the job when a pinned MCP server or x402 endpoint changes its tool list,
+  quoted price, or payTo versus BotsRated's latest measurement.
+author: 'BotsRated'
+branding:
+  icon: 'git-compare'
+  color: 'blue'
+inputs:
+  pins-file:
+    description: 'Path to a pins JSON file (a lock document, { "pins": [...] }, or a pin array).'
+    required: false
+    default: '.botsrated-pins.json'
+  pins:
+    description: 'Optional inline JSON: a pins array or a lock document. Overrides pins-file when set.'
+    required: false
+    default: ''
+  url:
+    description: 'When mode is lock, the MCP or x402 URL to build a pin for via GET /v1/pin/lock.'
+    required: false
+    default: ''
+  mode:
+    description: 'check (default) compares pins with the latest measurement. lock builds a pin for url and writes it to pins-file.'
+    required: false
+    default: 'check'
+  api-base:
+    description: 'BotsRated API base. Default https://botsrated.com'
+    required: false
+    default: 'https://botsrated.com'
+  api-key:
+    description: 'Optional BotsRated API or toolkit key. Free calls use the daily free-check quota. Pass from a caller secret; do not commit it.'
+    required: false
+    default: ''
+  fail-on-changed:
+    description: 'If true, fail the job when any pin status is changed.'
+    required: false
+    default: 'true'
+  fail-on-unreachable:
+    description: 'If true, fail the job when any pin status is unreachable_at_last_check.'
+    required: false
+    default: 'false'
+  fail-on-not-covered:
+    description: 'If true, fail the job when any pin status is not_covered.'
+    required: false
+    default: 'false'
+outputs:
+  summary:
+    description: 'JSON summary from /v1/pin/check (match, changed, unreachable_at_last_check, not_covered counts).'
+    value: ${{ steps.pin.outputs.summary }}
+  results:
+    description: 'JSON array of per-pin results from /v1/pin/check.'
+    value: ${{ steps.pin.outputs.results }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Run BotsRated pin check
+      id: pin
+      shell: bash
+      env:
+        BOTSRATED_API_BASE: ${{ inputs.api-base }}
+        BOTSRATED_API_KEY: ${{ inputs.api-key }}
+        BOTSRATED_PINS_FILE: ${{ inputs.pins-file }}
+        BOTSRATED_PINS: ${{ inputs.pins }}
+        BOTSRATED_URL: ${{ inputs.url }}
+        BOTSRATED_MODE: ${{ inputs.mode }}
+        BOTSRATED_FAIL_ON_CHANGED: ${{ inputs.fail-on-changed }}
+        BOTSRATED_FAIL_ON_UNREACHABLE: ${{ inputs.fail-on-unreachable }}
+        BOTSRATED_FAIL_ON_NOT_COVERED: ${{ inputs.fail-on-not-covered }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"
