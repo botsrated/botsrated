@@ -14,16 +14,23 @@ production deploy token. You set the rules (which statuses fail the job). A
 change is a fact, not a finding about the seller. Dispute a measurement at
 https://botsrated.com/disputes.
 
-This Action is **not listed on the GitHub Marketplace**. Use it by repository
-path until a dedicated public repo with `action.yml` at the root is published.
-Draft listing copy is in [MARKETPLACE.md](MARKETPLACE.md).
+The Action also lives in its own public repo, which is the one to use:
+
+`uses: botsrated/guard-action@v1`
+
+Repo: https://github.com/botsrated/guard-action
+
+This path (`botsrated/botsrated/integrations/github-action@<ref>`) still works.
+The GitHub Marketplace listing is published from the `guard-action` repo; it is
+not live until that release is submitted there. Listing copy is in
+[MARKETPLACE.md](MARKETPLACE.md).
 
 ## Use it
 
 Create a pins file once (commit the file in your repo):
 
 ```yaml
-- uses: botsrated/botsrated/integrations/github-action@main
+- uses: botsrated/guard-action@v1
   with:
     mode: lock
     url: https://mcp.example.com/mcp
@@ -42,14 +49,14 @@ add it yourself from the seller's own 402 answer.
 Then check the pin on later jobs:
 
 ```yaml
-- uses: botsrated/botsrated/integrations/github-action@main
+- uses: botsrated/guard-action@v1
   with:
     pins-file: .botsrated-pins.json
     # optional, from a secret in *your* repo
     api-key: ${{ secrets.BOTSRATED_KEY }}
 ```
 
-Pin a commit SHA instead of `@main` once you have chosen a revision.
+Pin `@v1` for the current v1 line, or a release tag such as `@v1.0.0`, or a commit SHA.
 
 ### Inputs
 
