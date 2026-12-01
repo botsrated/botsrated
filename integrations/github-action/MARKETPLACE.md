@@ -1,27 +1,14 @@
-# Draft GitHub Marketplace listing (not published)
+# GitHub Marketplace listing copy
 
-This file is listing copy only. The Action is **not** on the GitHub Marketplace.
-Publishing a Marketplace listing is a public listing and needs Anton's OK.
+The Action is live on the GitHub Marketplace:
 
-Marketplace also requires `action.yml` at the **repository root**, plus a
-release of that repository. This composite Action currently lives at
-`integrations/github-action/action.yml` in `botsrated/botsrated`, so it can be
-used as `botsrated/botsrated/integrations/github-action@<ref>` today, but it
-cannot be listed until it is copied to a small public repo (for example
-`botsrated/guard-action`) with `action.yml` at the root.
+https://github.com/marketplace/actions/botsrated-guard
 
-No box token can create that org repository. To publish later:
+Repo: https://github.com/botsrated/guard-action
+Release: v1.0.2
+Use: `botsrated/guard-action@v1`
 
-1. Create public repo `https://github.com/botsrated/guard-action`.
-2. Copy `action.yml`, `check.py`, `README.md`, and this listing copy. Keep the
-   MIT license used by `botsrated/botsrated`.
-3. Tag a release (for example `v1.0.0`) after immutable Releases are on for
-   that repo.
-4. On the release page, check **Publish this Action to the GitHub Marketplace**,
-   fill in the form with the copy below, and publish. Official steps:
-   https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace
-
-## Suggested listing copy
+## Listing copy
 
 **Name:** BotsRated Guard
 
