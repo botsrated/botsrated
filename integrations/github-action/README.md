@@ -14,16 +14,18 @@ production deploy token. You set the rules (which statuses fail the job). A
 change is a fact, not a finding about the seller. Dispute a measurement at
 https://botsrated.com/disputes.
 
-The Action also lives in its own public repo, which is the one to use:
+The Action is live on the GitHub Marketplace:
+
+https://github.com/marketplace/actions/botsrated-guard
+
+Use it as:
 
 `uses: botsrated/guard-action@v1`
 
-Repo: https://github.com/botsrated/guard-action
+Repo: https://github.com/botsrated/guard-action (release v1.0.2)
 
 This path (`botsrated/botsrated/integrations/github-action@<ref>`) still works.
-The GitHub Marketplace listing is published from the `guard-action` repo; it is
-not live until that release is submitted there. Listing copy is in
-[MARKETPLACE.md](MARKETPLACE.md).
+Listing copy is in [MARKETPLACE.md](MARKETPLACE.md).
 
 ## Use it
 
@@ -56,7 +58,7 @@ Then check the pin on later jobs:
     api-key: ${{ secrets.BOTSRATED_KEY }}
 ```
 
-Pin `@v1` for the current v1 line, or a release tag such as `@v1.0.0`, or a commit SHA.
+Pin `@v1` for the current v1 line, or a release tag such as `@v1.0.2`, or a commit SHA.
 
 ### Inputs
 

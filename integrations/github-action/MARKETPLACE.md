@@ -1,16 +1,12 @@
 # GitHub Marketplace listing copy
 
-The Action's dedicated public repo is https://github.com/botsrated/guard-action,
-with `action.yml` at the root and release `v1.0.0`.
+The Action is live on the GitHub Marketplace:
 
-The listing is **not live** until an org owner opens the release edit page,
-accepts the GitHub Marketplace Developer Agreement if asked, checks **Publish
-this Action to the GitHub Marketplace**, chooses categories, and updates the
-release (2FA required):
+https://github.com/marketplace/actions/botsrated-guard
 
-https://github.com/botsrated/guard-action/releases/edit/v1.0.0
-
-Official steps: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace
+Repo: https://github.com/botsrated/guard-action
+Release: v1.0.2
+Use: `botsrated/guard-action@v1`
 
 ## Listing copy
 
