@@ -12,7 +12,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-# ?via=pypi tells BotsRated which listing the call came from (counted in mcp_usage.via); it changes nothing in the answer.
+# ?via=pypi tells BotsRated which listing the call came from (mcp_usage.via).
+# It changes nothing in the answer.
 BOTSRATED_MCP_URL = "https://botsrated.com/mcp?via=pypi"
 """Hosted MCP server (streamable HTTP, no auth). Free tool: preflight. Paid tools stay opt-in on that server."""
 
