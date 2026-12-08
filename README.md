@@ -50,7 +50,7 @@ Versions and the stacks not listed here (Google ADK, CrewAI, Pydantic AI, Mastra
 
 ## Tools
 
-Live MCP `tools/list` at `https://botsrated.com/mcp` has 14 tools:
+Live MCP `tools/list` at `https://botsrated.com/mcp` has 19 tools. The server speaks MCP 2026-07-28 (`server/discover`, version in each request's `_meta`) and 2025-06-18 (`initialize`) for older clients.
 
 | Tool | Price | What it returns |
 |---|---|---|
@@ -68,6 +68,13 @@ Live MCP `tools/list` at `https://botsrated.com/mcp` has 14 tools:
 | `seller_self_check` | free | Stored measurements for a host anyone can read: listing versus quoted price and recent unpaid probes |
 | `seller_announce` | free (verified owner) | Verified owner posts a planned price and/or payTo |
 | `start_upgrade` | free, never charges | For when the free daily checks are used up: returns a personal link where a person can buy a prepaid credit pack |
+| `pin` | uses 1 of the free daily checks, or a pin check key | Signed lock entry for one remote MCP server or x402 host from our latest stored check (`tools_sha256`, `tool_count`, `auth_sha256`). Same as `GET /v1/pin/lock` |
+| `verify_pin` | uses 1 of the free daily checks per call, or a pin check key | Compares up to 25 pins with our latest stored check: `match`, `changed` (with the fields that differ and a link to the signed change log), `unreachable_at_last_check` or `not_covered`. Same as `POST /v1/pin/check` |
+| `spec_support` | free | Which MCP protocol version one server answered on our latest unauthenticated check, and how (`server/discover` at 2026-07-28, or `initialize` at 2025-11-25 or 2025-06-18), with each step's HTTP status and time |
+| `auth_facts` | free | What one server answered about login on our latest unauthenticated check: status (401/403), where it was asked, scheme, protected-resource metadata URL and scope. We never log in |
+| `registry_lookup` | free | How one server is listed in the sources we read: name, title, version, website, repository, sources and first-added date, next to our latest check state |
+
+Listings link to `https://botsrated.com/mcp?via=<tag>` (for example `?via=registry`) so we can count which listing an agent came from. The tag changes nothing in the answer.
 
 ## Facts bundle (`preflight` and `check`)
 

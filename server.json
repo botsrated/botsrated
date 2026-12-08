@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.botsrated/botsrated",
   "title": "BotsRated",
-  "description": "Signed checks of x402 sellers and remote MCP servers, before your agent pays.",
-  "version": "0.4.0",
+  "description": "Signed, dated checks of x402 sellers and remote MCP servers. Speaks MCP 2026-07-28 and 2025-06-18.",
+  "version": "0.5.0",
   "websiteUrl": "https://botsrated.com",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://botsrated.com/mcp"
+      "url": "https://botsrated.com/mcp?via=registry"
     }
   ],
   "repository": {
@@ -20,5 +20,38 @@
       "src": "https://botsrated.com/logo.svg",
       "mimeType": "image/svg+xml"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "protocolVersions": [
+        "2026-07-28",
+        "2025-06-18"
+      ],
+      "discovery": "server/discover (2026-07-28); initialize kept for 2025-06-18 clients",
+      "tools": [
+        "start_upgrade",
+        "preflight",
+        "check_mcp_setup",
+        "watch_free",
+        "what_changed",
+        "find",
+        "coverage",
+        "sample",
+        "history",
+        "check",
+        "report",
+        "best",
+        "seller_self_check",
+        "seller_announce",
+        "pin",
+        "verify_pin",
+        "spec_support",
+        "auth_facts",
+        "registry_lookup"
+      ],
+      "prompts_added": [
+        "pin_my_mcp_servers"
+      ]
+    }
+  }
 }

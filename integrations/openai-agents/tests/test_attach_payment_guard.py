@@ -136,7 +136,7 @@ def test_preflight_tools_do_not_attach_a_guard():
     client = RecordingClientSync()
     free = botsrated_preflight_tools()
     assert client.calls == []
-    assert free.mcp_url == "https://botsrated.com/mcp"
+    assert free.mcp_url == "https://botsrated.com/mcp?via=pypi"
     assert [fn.__name__ for fn in free.http] == ["botsrated_preflight"]
     text = Path(inspect.getfile(botsrated_preflight_tools)).read_text()
     assert "attach_payment_guard" not in text
