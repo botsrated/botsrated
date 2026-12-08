@@ -14,7 +14,8 @@ from agent_framework_botsrated._middleware import (
 )
 from agent_framework_botsrated.guard import attach_payment_guard
 
-BOTSRATED_MCP_URL = "https://botsrated.com/mcp"
+# ?via=pypi tells BotsRated which listing the call came from (counted in mcp_usage.via); it changes nothing in the answer.
+BOTSRATED_MCP_URL = "https://botsrated.com/mcp?via=pypi"
 """BotsRated's remote MCP server (streamable HTTP, no auth). Free tools: preflight, coverage, sample, history."""
 
 __all__ = [
