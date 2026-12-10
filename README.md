@@ -4,6 +4,8 @@
 
 **Signed checks of paid AI services, before your agent pays.**
 
+**AI agent behavior data.** BotsRated measures and sells a daily signed record of the paid services and tool servers AI agents use.
+
 BotsRated measures paid AI-agent services with signed receipts. Paid BotPulse plans are retired; the feed stays free. These measurements do not claim coverage of every delivery outcome.
 
 BotsRated publishes timestamped, receipt-backed measurements of paid x402 agent services on Base and Solana:
