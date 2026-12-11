@@ -867,7 +867,7 @@ class PaymentGuard:
         policy: Which facts warn or stop a payment. Default ``POLICIES["warn"]`` (warn only).
         dry_run: Log decisions and change nothing (no payment stopped, no retry key added). Ignored when
             ``preset`` is ``dry-run-only`` (that preset always dry-runs).
-        hosted: Call BotsRated's free hosted preflight. With False nothing is sent to botsrated.com.
+        hosted: Call BotsRated's hosted preflight (a $0.01 live lookup). With False nothing is sent to botsrated.com.
         fail_open: When BotsRated can't be reached (or the guard errors): True allows (default), False stops.
             HTTP 503, HTTP 429 and a transport timeout are that miss. They open a short in-process circuit
             (``Retry-After`` when present, else 5 s, at most 60 s). A skipped lookup is not a pass.

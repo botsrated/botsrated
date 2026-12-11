@@ -7,7 +7,7 @@ BotsRated currently covers on Base and Solana (live count: [GET /v1/coverage](ht
 and records each probe (HTTP status, valid 402 challenge, latency, quoted price and payTo) as a signed
 receipt. It also makes real paid test-buys and publishes their transaction links.
 
-Two ways to use it with a Haystack `Agent`. Both are free and need no API key or wallet.
+Two ways to use it with a Haystack `Agent`. Both use BotsRated's lookups, which are priced at https://botsrated.com/pricing (live lookups are $0.01 each).
 
 ## 1. Hosted MCP server (`MCPToolset`)
 
@@ -23,7 +23,7 @@ from haystack_integrations.tools.mcp import MCPToolset, StreamableHttpServerInfo
 
 botsrated = MCPToolset(
     server_info=StreamableHttpServerInfo(url="https://botsrated.com/mcp"),
-    tool_names=["preflight", "coverage", "sample", "history"],  # the free tools
+    tool_names=["preflight", "spec_support", "auth_facts", "registry_lookup"],  # read-only tools
 )
 
 agent = Agent(
@@ -40,8 +40,7 @@ print(result["last_message"].text)
 botsrated.close()
 ```
 
-Free tools: `preflight`, `check_mcp_setup`, `watch_free`, `what_changed`, `find`, `coverage`, `sample`, `seller_self_check`, and `seller_announce`. The server also lists `check`, `report` and `best`,
-which are paid x402 routes (`check` $0.01, `report` $0.002, `best` $0.01 USDC on Base). `check` shares the free daily calls (5 per client IP per UTC day, 25 with a free API key) with HTTP `GET /v1/check`. MCP `report` and `best` are paid from the first call; the first 3 reports per UTC day are free only on HTTP `GET /v1/report/{host}`. Leave the paid tools out of `tool_names` unless your agent can pay x402.
+The live lookups `preflight`, `check`, `report`, `best` and `find` are $0.01 each (x402 USDC on Base, or prepaid credits) and answer `payment_required` until paid; there is no free quota. Leave them out of `tool_names` unless your agent can pay x402. See the live `tools/list` for the other tools.
 
 ## 2. A pre-payment tool backed by the `botsrated` package
 
@@ -59,7 +58,7 @@ from haystack.components.agents import Agent
 from haystack.components.generators.chat import OpenAIChatGenerator
 from haystack.tools import tool
 
-guard = PrePaymentGuard(BotsRatedClient())  # free preflight only
+guard = PrePaymentGuard(BotsRatedClient())  # preflight only
 
 
 @tool
@@ -92,7 +91,7 @@ are opt-in and capped by a budget you set: see [`python-core`](../python-core/RE
 
 ## Tests
 
-`test_live.py` calls the real, free preflight over REST and MCP, and runs a Haystack `Agent` end to end with a
+`test_live.py` calls the real preflight over REST and MCP, and runs a Haystack `Agent` end to end with a
 scripted chat generator (no LLM key needed). Nothing is paid.
 
 ```shell

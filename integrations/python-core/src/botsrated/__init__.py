@@ -1,4 +1,4 @@
-"""BotsRated: the payment guard for x402 agents, plus BotsRated's free preflight and opt-in paid lookups.
+"""BotsRated: the payment guard for x402 agents, plus BotsRated's preflight and opt-in paid lookups.
 
 BotsRated is independent and is not affiliated with or endorsed by Coinbase, the x402 Foundation or any seller.
 """

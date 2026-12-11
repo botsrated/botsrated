@@ -6,7 +6,7 @@ Not affiliated with or endorsed by Vercel; the name says what this package works
 
 > Coding agents: the stack-by-stack attach recipe is [`llms-install.md` → When scaffolding x402 pay](https://github.com/botsrated/botsrated/blob/main/llms-install.md#when-scaffolding-x402-pay-coding-agents) (also a [Cursor rule](https://github.com/botsrated/botsrated/blob/main/.cursor/rules/botsrated-guard-attach.mdc) and an [agent skill](https://github.com/botsrated/botsrated/blob/main/docs/agent-skills/botsrated-guard-attach/SKILL.md)). The default path these attaches follow is [`docs/guard/default-middleware.md`](https://github.com/botsrated/botsrated/blob/main/docs/guard/default-middleware.md).
 
-Free. No key for local attach. Pairs with the Vercel AI SDK. Not a generation runtime. Paid checks are not required to attach. Published on npm as `@botsrated/ai-sdk` 0.1.3 (`attachPaymentGuard`).
+No key for local attach. Pairs with the Vercel AI SDK. Not a generation runtime. Paid checks are not required to attach. Published on npm as `@botsrated/ai-sdk` 0.1.3 (`attachPaymentGuard`).
 
 ```bash
 npm install @botsrated/ai-sdk
@@ -30,7 +30,7 @@ Live docs: [botsrated.com/docs/guard#vercel-ai-sdk](https://botsrated.com/docs/g
 
 ## Install in 3 steps
 
-1. Free. No key for local attach. Install: `npm install @botsrated/ai-sdk` (npm 0.1.3, includes `attachPaymentGuard`). It depends on `@botsrated/x402-preflight` `^0.3.0`. Paid checks are not required to attach.
+1. No key for local attach. Install: `npm install @botsrated/ai-sdk` (npm 0.1.3, includes `attachPaymentGuard`). It depends on `@botsrated/x402-preflight` `^0.3.0`. Paid checks are not required to attach.
 2. Attach to your x402 client. Installing does not attach a guard:
 ```ts
 import { attachPaymentGuard } from "@botsrated/ai-sdk";
@@ -44,14 +44,14 @@ Omit `failMode` and the guard stays open. `"closed"` stops the payment when Bots
 
 ## Default install
 
-Free. No key for local attach. Pairs with the [Vercel AI SDK](https://ai-sdk.dev) (`ai`). Payment-client wrap only. Not a generation runtime, agent, or model. `generateText` and `streamText` stay the SDK's. Paid checks are not required to attach. `npm install @botsrated/ai-sdk` (npm 0.1.3, `attachPaymentGuard`).
+No key for local attach. Pairs with the [Vercel AI SDK](https://ai-sdk.dev) (`ai`). Payment-client wrap only. Not a generation runtime, agent, or model. `generateText` and `streamText` stay the SDK's. Paid checks are not required to attach. `npm install @botsrated/ai-sdk` (npm 0.1.3, `attachPaymentGuard`).
 
 ```ts
 import { attachPaymentGuard } from "@botsrated/ai-sdk";
 const guard = attachPaymentGuard(x402Client);
 ```
 
-Omit `preset` for warn only. `carefulBuyer` blocks an unobserved payTo only when selected (same stops as `policies.strict`). Omit `failMode` to stay open. Free preflight is `https://botsrated.com` only. No custody and no payment signing. A tool-level approval helper is deferred: pinned AI SDK 7 deprecates `needsApproval` (it asks the user; it does not deny).
+Omit `preset` for warn only. `carefulBuyer` blocks an unobserved payTo only when selected (same stops as `policies.strict`). Omit `failMode` to stay open. Preflight is `https://botsrated.com` only (a $0.01 live lookup). No custody and no payment signing. A tool-level approval helper is deferred: pinned AI SDK 7 deprecates `needsApproval` (it asks the user; it does not deny).
 
 ## Token
 
@@ -93,7 +93,7 @@ import { botsratedTools } from "@botsrated/ai-sdk";
 const { text } = await generateText({
   model: "openai/gpt-5-mini",
   prompt: "Before paying https://api.agentweather.io/v1/models/report, check it.",
-  tools: botsratedTools(),            // { botsratedPreflight } – free, no guard
+  tools: botsratedTools(),            // { botsratedPreflight } – no guard
   stopWhen: stepCountIs(3),          // AI SDK 7 also exports isStepCount(3)
 });
 ```
@@ -112,7 +112,7 @@ import { BotsRatedClient, botsratedTools } from "@botsrated/ai-sdk";
 const x402 = new x402Client();
 registerExactEvmScheme(x402, { signer }); // your signer, e.g. a viem account
 const client = new BotsRatedClient({ paid: { budgetUsd: 0.02, x402Client: x402 } });
-const tools = botsratedTools(client); // { botsratedPreflight, botsratedCheck ($0.01 each after the free daily checks: 5 per client IP per UTC day, 25 with a free API key; stops at $0.02) }
+const tools = botsratedTools(client); // { botsratedPreflight, botsratedCheck ($0.01 each; stops at $0.02) }
 ```
 
 The client validates BotsRated's 402 and signs only a copy rebuilt from allowlisted fields: a one-shot

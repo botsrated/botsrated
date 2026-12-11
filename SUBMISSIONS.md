@@ -2,9 +2,9 @@
 
 Draft text for catalog listings. Nothing in this file is submitted to an external catalog.
 
-Guard is 0.3.6: [`@botsrated/x402-preflight`](https://www.npmjs.com/package/@botsrated/x402-preflight) on npm (published 25 November 2026, 10:24 PM CT) and [`botsrated`](https://pypi.org/project/botsrated/) on PyPI (published 25 November 2026, 10:23 PM CT). Free tier: 5 anonymous checks per UTC day, or 25 per day with a free email-verified API key (`POST https://botsrated.com/v1/keys/free`), plus at least 3 free reports per day (until the overall daily free limit of 15,000 is reached). The 3 free reports apply to HTTP `GET /v1/report/{host}` only. MCP `report` and `best` are paid from the first call. `check` is $0.01 (the first 5 checks per client IP per UTC day are free (25 with a free email-verified API key) on the MCP `check` tool and on HTTP `GET /v1/check`, one shared quota). `report` is $0.01. `best` is $0.01 and has no free quota. `/v1/find` spends one check from the same daily quota. `preflight` stays free, no key, rate limits.
+Guard is 0.3.6 on the registries: [`@botsrated/x402-preflight`](https://www.npmjs.com/package/@botsrated/x402-preflight) on npm (published 25 November 2026, 10:24 PM CT) and [`botsrated`](https://pypi.org/project/botsrated/) on PyPI (published 25 November 2026, 10:23 PM CT). 0.3.7 is a docs-only README refresh and is not published until it is approved. Pricing: every live lookup (`preflight`, `check`, `report`, `best`, `find`) is $0.01, paid per call with x402 or with prepaid credits. There is no free quota and there are no free API keys. Desk Pro is $999/month. The Evaluation Sample is $500 one time, credited within 60 days toward an Annual Research License. Research and Product Licenses: legal@botsrated.com. Current prices: https://botsrated.com/pricing.
 
-BotsRated measures paid AI-agent services with signed receipts. Paid BotPulse plans are retired; the feed stays free. These measurements do not claim coverage of every delivery outcome.
+BotsRated is an independent, cryptographically signed point-in-time record of paid AI-agent services and tool servers across x402, Stripe MPP and MCP endpoints. The public proof, methodology and schema are open; data pages show a 10-row illustrative preview. These measurements do not claim coverage of every delivery outcome.
 
 Results are measurements and signed receipts. Do not describe a seller as safe, trusted, verified, a scam, or risky.
 
@@ -12,11 +12,11 @@ A seller can send a reply about a measurement at https://botsrated.com/disputes.
 
 ## MCP listing paragraph
 
-BotsRated measures paid AI-agent services with signed receipts. The remote MCP server is `https://botsrated.com/mcp` (Streamable HTTP, no auth). It lists 14 tools. Free tools: `preflight` (free, no key, rate limits), `check_mcp_setup`, `watch_free`, `what_changed`, `find` (uses 1 of the free daily checks: 5 per client IP per UTC day, 25 with a free API key), `coverage`, `sample`, `history`, `seller_self_check`, `seller_announce`, and `start_upgrade` (returns a link where a person can buy a prepaid credit pack; never charges). Paid tools: `check` ($0.01; first 5 per client IP per UTC day free, 25 with a free API key, shared with HTTP `GET /v1/check`), `report` ($0.01; paid on MCP from the first call; the first 3 reports per UTC day are free only on HTTP `GET /v1/report/{host}`), and `best` ($0.01, no free quota). Paid tools return an x402 payment request (USDC on Base). Paid BotPulse plans are retired; the feed stays free. These measurements do not claim coverage of every delivery outcome.
+BotsRated is an independent, cryptographically signed point-in-time record of paid AI-agent services and tool servers across x402, Stripe MPP and MCP endpoints. The remote MCP server is `https://botsrated.com/mcp` (Streamable HTTP, no auth). The live `tools/list` is the authoritative tool list. Live lookups (`preflight`, `check`, `report`, `best`, `find`) are $0.01 each, paid per call with x402 (USDC on Base) or with prepaid credits, and answer an x402 payment request until paid; there is no free quota. Other tools cover MCP setup checks, tool-list pins, spec support, auth facts and registry listing state. Desk Pro is $999/month; the $500 Evaluation Sample and Research and Product Licenses are described at https://botsrated.com/pricing. These measurements do not claim coverage of every delivery outcome.
 
 ## Open listings outside this repository
 
-These pull requests are not edited here. They still describe an older free quota ("first 100" free checks). The current free tier is 5 anonymous checks per UTC day (25 with a free email-verified API key) + 3 reports per IP per UTC day, with the report quota limited to HTTP `GET /v1/report` as above.
+These pull requests are not edited here. They may still describe a former free quota or older plans; the current pricing is above.
 
 - https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/1034
 - https://github.com/vercel/ai/pull/23894

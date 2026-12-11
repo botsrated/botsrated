@@ -266,7 +266,7 @@ export interface PaymentGuardOptions {
    * Ignored when `preset` is `dry-run-only` (that preset always dry-runs).
    */
   dryRun?: boolean;
-  /** Call BotsRated's free hosted preflight. Default true. With false, nothing is sent to botsrated.com. */
+  /** Call BotsRated's hosted preflight (a $0.01 live lookup). Default true. With false, nothing is sent to botsrated.com. */
   hosted?: boolean;
   /** When BotsRated can't be reached (or the guard itself errors): true allows the payment (default), false stops it. */
   failOpen?: boolean;

@@ -2,7 +2,7 @@
 
 Default path for Guard on an agent that pays over x402 or MCP. Stack READMEs, the coding-agent recipe in [`llms-install.md`](../../llms-install.md#when-scaffolding-x402-pay-coding-agents), the Cursor rule, the agent skill, and the site Guard docs point here. If a copy drifts, this page and `llms-install.md` win.
 
-Guard pairs with the x402 client your agent already pays with. It does not replace the host runtime. Free. No key for local attach. Facts, chips, and signed receipt links. Not a rating. Guard does not hold funds. Rails are x402 and MCP only.
+Guard pairs with the x402 client your agent already pays with. It does not replace the host runtime. No key for local attach. Facts, chips, and signed receipt links. Not a rating. Guard does not hold funds. Rails are x402 and MCP only.
 
 ## The path
 
@@ -16,7 +16,7 @@ Attach on the existing payment client. Installing a package does not attach.
 
 | Where you pay | Hook |
 |---|---|
-| `@x402/core` / `@x402/fetch` client (TypeScript) | `createPaymentGuard().install(client)` for the free local guard. For your own policy, add `guardAttach({ policy })` and `client.onBeforePaymentCreation(attach.onBeforePaymentCreation)`. |
+| `@x402/core` / `@x402/fetch` client (TypeScript) | `createPaymentGuard().install(client)` for the local guard. For your own policy, add `guardAttach({ policy })` and `client.onBeforePaymentCreation(attach.onBeforePaymentCreation)`. |
 | `@x402/mcp` client | `createx402MCPClient({ policies: [attach.mcpPolicy], onPaymentRequested: attach.onPaymentRequested })` |
 | A framework stack | The stack's `attach_*` call on the x402 client: `attach_payment_guard(x402_client)` (Python) or `attachPaymentGuard(x402Client)` (Vercel AI SDK). Per-stack install lines: [`llms-install.md` → Choose stack](../../llms-install.md#choose-stack--install--attach). |
 | Any other Python x402 client | `PaymentGuard()` then `guard.install(x402_client)` from `botsrated[x402]` |
@@ -27,7 +27,7 @@ The `@x402/core` SDK `$1` spend cap runs before `policies` and before `onBeforeP
 
 ### 2. Measured seller facts
 
-The hook compares the signed payment requirement with facts already measured for the seller host. Free `preflight` (`GET https://botsrated.com/v1/preflight` or the `preflight` MCP tool) returns `found`, `host`, the latest unpaid probe (`status`, `valid_402`, `latency_ms`, `live_amount`, `live_payTo`, `live_network`), `freshness`, the directory `listing`, and `latest_probe.receipt_url` (signed receipt). Hosted checks send only the seller host name. Wallets, routers, and MCP clients check that receipt offline with `verifyReceipt` from `@botsrated/x402-preflight/verify-receipt` (status `signature valid`, `signature invalid`, `key unknown`, or `redacted copy` when the copy has withheld fields). A match is this record only. The call does not fetch.
+The hook compares the signed payment requirement with facts already measured for the seller host. `preflight` (a $0.01 live lookup; `GET https://botsrated.com/v1/preflight` or the `preflight` MCP tool) returns `found`, `host`, the latest unpaid probe (`status`, `valid_402`, `latency_ms`, `live_amount`, `live_payTo`, `live_network`), `freshness`, the directory `listing`, and `latest_probe.receipt_url` (signed receipt). Hosted checks send only the seller host name. Wallets, routers, and MCP clients check that receipt offline with `verifyReceipt` from `@botsrated/x402-preflight/verify-receipt` (status `signature valid`, `signature invalid`, `key unknown`, or `redacted copy` when the copy has withheld fields). A match is this record only. The call does not fetch.
 
 On a policy receipt those facts are the caller-supplied `measured` block (`pay_to_unchanged`, `valid_402`, `as_of`, `last_checked`, `expires_at`, `evidence_url`) and the fixed chips: `live`, `402 ok`, `payTo changed`, `probe failed`, `no data yet`. The receipt does not probe. No measurement means `no data yet`.
 

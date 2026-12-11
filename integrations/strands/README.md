@@ -7,7 +7,7 @@ BotsRated currently covers on Base and Solana (live count: [GET /v1/coverage](ht
 and records each probe (HTTP status, valid 402 challenge, latency, quoted price and payTo) as a signed
 receipt. It also makes real paid test-buys and publishes their transaction links.
 
-Two ways to use it with Strands. Both are free and need no API key or wallet.
+Two ways to use it with Strands. Both use BotsRated's lookups, which are priced at https://botsrated.com/pricing (live lookups are $0.01 each).
 
 ## 1. Hosted MCP server
 
@@ -33,7 +33,7 @@ with botsrated:
     agent("What measurements does BotsRated have for https://api.agentweather.io/v1/models/report?")
 ```
 
-Tools: the live MCP list has 14 tools (`GET`/`POST` `https://botsrated.com/mcp` `tools/list`). Free tools include `preflight`, `check_mcp_setup`, `watch_free`, `what_changed`, `find`, `coverage`, `sample`, `history`, `seller_self_check`, `seller_announce`, and `start_upgrade`. Paid tools: `check` ($0.01; first 5 per client IP per UTC day free, 25 with a free API key, shared with HTTP `GET /v1/check`), `report` ($0.002; paid on MCP from the first call; the first 3 reports per UTC day are free only on HTTP `GET /v1/report/{host}`), and `best` ($0.01, no free quota).
+Tools: the live MCP list has 14 tools (`GET`/`POST` `https://botsrated.com/mcp` `tools/list`). The live lookups `preflight`, `check`, `report`, `best` and `find` are $0.01 each (x402 USDC on Base, or prepaid credits) and answer `payment_required` until paid; there is no free quota. The other tools (`check_mcp_setup`, `pin`, `verify_pin`, `spec_support`, `auth_facts`, `registry_lookup`, `seller_self_check`, `seller_announce`, `start_upgrade`) are listed with their terms in the live `tools/list`.
 
 ## 2. A pre-payment tool backed by the `botsrated` package
 
@@ -47,7 +47,7 @@ import json
 from botsrated import BotsRatedClient, PrePaymentGuard
 from strands import Agent, tool
 
-guard = PrePaymentGuard(BotsRatedClient())  # free preflight only
+guard = PrePaymentGuard(BotsRatedClient())  # preflight only
 
 
 @tool

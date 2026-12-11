@@ -1,4 +1,4 @@
-"""HTTP client for BotsRated. Free routes by default; paid routes only with an explicit budget."""
+"""HTTP client for BotsRated. Paid routes only with an explicit budget."""
 
 from __future__ import annotations
 
@@ -42,8 +42,8 @@ __all__ = [
 BOTSRATED_PAY_TO = "0x7F936f42F46B6c4Cbd3242cF8A1759dfe829E349"
 # Published prices in atomic USDC ($0.01 check, $0.01 report, $0.01 best). Quotes above these are refused.
 PAID_ROUTE_MAX_ATOMIC: dict[str, int] = {"check": 10000, "report": 10000, "best": 10000}
-# Free calls per client (IP) per UTC day without an API key: 5 checks (25 with a free API key), 3 reports.
-# Inside the quota BotsRated answers 200 with charged: false, no 402. The server's free_quota block is what counts.
+# Legacy constant from the former free daily quota. BotsRated no longer serves a free quota: every live lookup is $0.01
+# and answers 402 until paid. A free_quota block, if one is ever present, is what counts.
 FREE_DAILY_QUOTA: dict[str, int] = {"check": 5, "report": 3, "best": 0}
 # Longest payment authorization window accepted for a BotsRated payment.
 MAX_TIMEOUT_SECONDS = 600
@@ -233,7 +233,7 @@ class BotsRatedClient:
         return self._http
 
     def preflight(self, url_or_host: str) -> PreflightResult:
-        """Free. Latest stored probe for a seller; ``found=False`` when the host is not covered.
+        """A $0.01 live lookup. Latest stored probe for a seller; ``found=False`` when the host is not covered.
 
         Only the host name is sent to BotsRated, never the path or query of a URL you pass.
         """
@@ -263,11 +263,11 @@ class BotsRatedClient:
         return result
 
     def check(self, url_or_host: str) -> dict[str, Any]:
-        """Paid ($0.01; first 5 per client IP per UTC day free, 25 with a free API key). Facts, paid test-buys and recent receipts for one host."""
+        """Paid ($0.01 live lookup). Facts, paid test-buys and recent receipts for one host."""
         return self._paid(f"/v1/check?host={quote(host_of(url_or_host), safe='')}", "check")
 
     def report(self, url_or_host: str) -> dict[str, Any]:
-        """Paid ($0.01; first 3 per client IP per UTC day free). Full receipt history for one host."""
+        """Paid ($0.01 live lookup). Full receipt history for one host."""
         return self._paid(f"/v1/report/{quote(host_of(url_or_host), safe='')}", "report")
 
     def best(self, task: str, sort: str | None = None, max_price_usd: float | None = None) -> dict[str, Any]:

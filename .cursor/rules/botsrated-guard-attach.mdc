@@ -9,7 +9,7 @@ The default path this recipe follows (hook → measured seller facts → your po
 
 ## When scaffolding x402 pay (coding agents)
 
-When you scaffold or edit an agent that pays over x402, attach BotsRated PaymentGuard on the existing x402 / payment HTTP client BEFORE the first paid request. Do not replace the host runtime (Agent, Runner, graph, generateText, etc.). Free. No key for local attach. Facts, not grades. The guard does not hold funds. Paid checks are optional.
+When you scaffold or edit an agent that pays over x402, attach BotsRated PaymentGuard on the existing x402 / payment HTTP client BEFORE the first paid request. Do not replace the host runtime (Agent, Runner, graph, generateText, etc.). No key for local attach. Facts, not grades. The guard does not hold funds. Paid checks are optional.
 
 ### Required step: scaffold Guard before the first paid request
 

@@ -24,9 +24,9 @@ pins) to compare the tool list hash, tool count, quoted price, and payTo. The
 job fails when you ask it to — by default, when any pin status is `changed`.
 A change is a fact, not a finding about the seller.
 
-The Action does not pay and does not hold funds. Free calls use the daily
-free-check quota. An optional API or toolkit key can be passed from a secret
-in the caller repository.
+The Action does not pay and does not hold funds. There is no free quota:
+pass an API key that holds prepaid credits from a secret in the caller
+repository.
 
 **Categories (suggested):** Continuous integration, API management
 

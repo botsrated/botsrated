@@ -1,7 +1,7 @@
 {
   "name": "@botsrated/ai-sdk",
   "version": "0.1.4",
-  "description": "Vercel AI SDK payment-client wrap for BotsRated: attachPaymentGuard before pay, plus optional free preflight tools. Not a generation runtime.",
+  "description": "Vercel AI SDK payment-client wrap for BotsRated: attachPaymentGuard before pay, plus optional preflight tools. Not a generation runtime.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",

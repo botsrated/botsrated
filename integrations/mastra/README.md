@@ -6,7 +6,7 @@ Not affiliated with or endorsed by Mastra; the name says what this package works
 
 > Coding agents: the stack-by-stack attach recipe is [`llms-install.md` → When scaffolding x402 pay](https://github.com/botsrated/botsrated/blob/main/llms-install.md#when-scaffolding-x402-pay-coding-agents) (also a [Cursor rule](https://github.com/botsrated/botsrated/blob/main/.cursor/rules/botsrated-guard-attach.mdc) and an [agent skill](https://github.com/botsrated/botsrated/blob/main/docs/agent-skills/botsrated-guard-attach/SKILL.md)). The default path these attaches follow is [`docs/guard/default-middleware.md`](https://github.com/botsrated/botsrated/blob/main/docs/guard/default-middleware.md).
 
-Free. No key for local attach. Pairs with Mastra. Not an agent, workflow, or tool runtime. Paid checks are not required to attach. `@botsrated/mastra` is not on npm.
+No key for local attach. Pairs with Mastra. Not an agent, workflow, or tool runtime. Paid checks are not required to attach. `@botsrated/mastra` is not on npm.
 
 ```bash
 npm install @botsrated/x402-preflight
@@ -32,7 +32,7 @@ Live docs: [botsrated.com/docs/guard#mastra](https://botsrated.com/docs/guard#ma
 
 ## Install in 3 steps
 
-1. Free. No key for local attach. Install the guard that works today: `npm install @botsrated/x402-preflight`, then `createPaymentGuard` on the x402 client your agent already pays with (one-click above). `@botsrated/mastra` is not on npm. The pair-with package is the checkout: `npm install` in `integrations/mastra` (pulls `@botsrated/x402-preflight` `^0.3.0`, which is on npm).
+1. No key for local attach. Install the guard that works today: `npm install @botsrated/x402-preflight`, then `createPaymentGuard` on the x402 client your agent already pays with (one-click above). `@botsrated/mastra` is not on npm. The pair-with package is the checkout: `npm install` in `integrations/mastra` (pulls `@botsrated/x402-preflight` `^0.3.0`, which is on npm).
 2. Attach to your x402 client. Installing does not attach a guard:
 ```ts
 import { createPaymentGuard } from "@botsrated/x402-preflight/payment-guard";
@@ -47,7 +47,7 @@ Omit `failMode` and the guard stays open. `"closed"` stops the payment when Bots
 
 ## Default install
 
-Free. No key for local attach. Pairs with [Mastra](https://mastra.ai) (`@mastra/core`). Payment-client wrap only. Not an agent, workflow, or tool runtime. The Mastra `Agent` stays Mastra's. Paid checks are not required to attach. Today: `npm install @botsrated/x402-preflight` and `createPaymentGuard`. `@botsrated/mastra` is not on npm.
+No key for local attach. Pairs with [Mastra](https://mastra.ai) (`@mastra/core`). Payment-client wrap only. Not an agent, workflow, or tool runtime. The Mastra `Agent` stays Mastra's. Paid checks are not required to attach. Today: `npm install @botsrated/x402-preflight` and `createPaymentGuard`. `@botsrated/mastra` is not on npm.
 
 ```ts
 import { createPaymentGuard } from "@botsrated/x402-preflight/payment-guard";
@@ -57,7 +57,7 @@ guard.install(x402Client);
 
 Pair-with package (not on npm yet): `npm install` in `integrations/mastra`, then `attachPaymentGuard` from `@botsrated/mastra`.
 
-Omit `preset` for warn only. `carefulBuyer` blocks an unobserved payTo only when selected (same stops as `policies.strict`). Omit `failMode` to stay open. Free preflight is `https://botsrated.com` only. No custody and no payment signing. A `generate()` or `stream()` `hooks.beforeToolCall` overrides the agent hook; compose with `next`, or pass `botsratedBeforeToolCall` on that run.
+Omit `preset` for warn only. `carefulBuyer` blocks an unobserved payTo only when selected (same stops as `policies.strict`). Omit `failMode` to stay open. Preflight is `https://botsrated.com` only (a $0.01 live lookup). No custody and no payment signing. A `generate()` or `stream()` `hooks.beforeToolCall` overrides the agent hook; compose with `next`, or pass `botsratedBeforeToolCall` on that run.
 
 ## Token and before-tool hook
 
@@ -65,7 +65,7 @@ Omit `preset` for warn only. `carefulBuyer` blocks an unobserved payTo only when
 
 `BOTSRATED_TOKEN` is optional. Omit `token` and the guard reads `BOTSRATED_TOKEN`. On `@botsrated/x402-preflight` 0.3.0 and later it is sent only as `remotePolicy: { token, failMode }`, never as a bare string. A configured token on a core without `normalizeRemotePolicy` raises and is not dropped. The policy decision is not signed. Get a token in [Desk](https://botsrated.com/desk).
 
-`botsratedPreflight(url)` is the free preflight and does not attach a guard.
+`botsratedPreflight(url)` is the preflight and does not attach a guard.
 
 `attachPaymentGuard` in the example below is the pair-with package in this directory. `@botsrated/mastra` is not on npm. The registry path is `createPaymentGuard` from `@botsrated/x402-preflight`. `attachPaymentGuard` does not import `@mastra/core`. The before-tool hook needs `@mastra/core` >=1.49.0 and <2. For an opaque client the app cannot wrap, `botsratedBeforeToolCall(guard, { paidTools: ["paidApi"] })` returns Mastra `ToolHooks` for `new Agent({ hooks })`. It runs only for those tool names (the `tools` object keys). It reads `payment_context`, `x402`, or `payment` from the tool input, or the input itself when it already has `paymentRequired`, and calls the same guard. On a block it returns `{ proceed: false, output: { blocked: true, reason } }` and the tool does not run. If that context cannot be read, the named tool does not run. `next` is called only when this guard does not block. MCP payment tools that pay in another process are out of scope.
 
