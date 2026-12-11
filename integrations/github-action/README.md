@@ -69,7 +69,7 @@ Pin `@v1` for the current v1 line, or a release tag such as `@v1.0.2`, or a comm
 | `pins` | (empty) | Inline JSON, used instead of `pins-file` when set |
 | `url` | (empty) | Required for `mode: lock` |
 | `api-base` | `https://botsrated.com` | API origin |
-| `api-key` | (empty) | Optional API or toolkit key. Pass from a caller secret. Do not commit it. |
+| `api-key` | (empty) | API key with prepaid credits. Pass from a caller secret. Do not commit it. |
 | `fail-on-changed` | `true` | Fail when any pin status is `changed` |
 | `fail-on-unreachable` | `false` | Fail when any pin status is `unreachable_at_last_check` |
 | `fail-on-not-covered` | `false` | Fail when any pin status is `not_covered` |
@@ -83,10 +83,9 @@ Statuses come from `/v1/pin/check`: `match`, `changed`, `unreachable_at_last_che
 
 ## Quota
 
-Free calls use your daily free checks. Over the cap, the API returns 429 and
-this Action fails the job. A toolkit key for one private org is $9/month or
-9 USDC per 30 days (up to 5000 calls per 30 days), as listed at
-https://botsrated.com/llms.txt and `POST /v1/toolkit/buy/pin_ci`. Buying a key
-is not part of this Action.
+There is no free quota. The pin calls are live lookups priced as listed at
+https://botsrated.com/pricing. Pass an API key that holds prepaid credits
+(https://botsrated.com/credits) as `api-key`. Without one the API answers
+HTTP 402 and this Action fails the job. Buying credits is not part of this Action.
 
 The runner needs `python3` (GitHub-hosted `ubuntu-latest` includes it).

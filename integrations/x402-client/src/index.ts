@@ -2,8 +2,8 @@
  * @botsrated/x402-preflight
  *
  * Ask BotsRated (https://botsrated.com) about an x402 seller before paying it.
- * The default path only uses `GET /v1/preflight` (free, no key, rate limits). Paid BotsRated
- * routes (`/v1/check` $0.01, `/v1/report/{host}` $0.01, `/v1/best` $0.01; first 5 checks (25 with a free API key) and 3 reports per client IP per UTC day free) are
+ * The default path only uses `GET /v1/preflight` (a $0.01 live lookup). Paid BotsRated
+ * routes (`/v1/check` $0.01, `/v1/report/{host}` $0.01, `/v1/best` $0.01; there is no free quota) are
  * off unless you pass `paid` with a budget and an x402 client (or a payment-capable fetch).
  */
 
@@ -85,7 +85,7 @@ export {
 export const BOTSRATED_PAY_TO = "0x7F936f42F46B6c4Cbd3242cF8A1759dfe829E349";
 /** Published prices of the paid routes, in atomic USDC (6 decimals): check and best $0.01 since 2026-10-23, report $0.01 since 2026-11-25. Quotes above these are refused. */
 export const PAID_ROUTE_MAX_ATOMIC = { check: 10000n, report: 10000n, best: 10000n } as const;
-/** Free daily quota per client (IP) per UTC day without an API key: 5 checks (25 with a free API key), 3 reports. Within it BotsRated answers 200 with `charged: false` and no 402. The server's `free_quota` block is what counts. */
+/** Legacy constant from the former free daily quota. BotsRated no longer serves a free quota: every live lookup is $0.01 and answers 402 until paid. A `free_quota` block, if one is ever present, is what counts. */
 export const FREE_DAILY_QUOTA = { check: 5, report: 3, best: 0 } as const;
 export type PaidRoute = keyof typeof PAID_ROUTE_MAX_ATOMIC;
 /** Longest payment authorization window accepted for a BotsRated payment. */
@@ -357,7 +357,7 @@ export class BotsRatedClient {
   }
 
   /**
-   * Free. Latest stored probe for a seller. `found: false` when BotsRated does not cover the host.
+   * A $0.01 live lookup (x402 or prepaid credits). Latest stored probe for a seller. `found: false` when BotsRated does not cover the host.
    * Only the host name is sent to BotsRated, never the path or query of a URL you pass.
    */
   async preflight(urlOrHost: string): Promise<PreflightResult> {
@@ -378,12 +378,12 @@ export class BotsRatedClient {
     return value;
   }
 
-  /** Paid ($0.01; first 5 per client IP per UTC day free, 25 with a free API key). Facts, paid test-buys and recent receipts for one host. Free within the daily quota; after that requires `paid`. */
+  /** Paid ($0.01 live lookup). Facts, paid test-buys and recent receipts for one host. Requires `paid`. */
   check(urlOrHost: string): Promise<Record<string, any>> {
     return this.paidGet(`/v1/check?host=${encodeURIComponent(hostOf(urlOrHost))}`, "check");
   }
 
-  /** Paid ($0.01; first 3 per client IP per UTC day free). Full receipt history for one host. Free within the daily quota; after that requires `paid`. */
+  /** Paid ($0.01 live lookup). Full receipt history for one host. Requires `paid`. */
   report(urlOrHost: string): Promise<Record<string, any>> {
     return this.paidGet(`/v1/report/${encodeURIComponent(hostOf(urlOrHost))}`, "report");
   }
@@ -786,7 +786,7 @@ export interface GuardOptions {
   policy?: GuardPolicy;
   /** Allow the payment when BotsRated cannot be reached (or the guard errors). Default true. */
   failOpen?: boolean;
-  /** Run a check for payments at or above this USD amount: free within the daily quota (5 per UTC day, 25 with a free API key), then a $0.01 paid check if the client is paid-enabled (otherwise skipped). */
+  /** Run a $0.01 check for payments at or above this USD amount if the client is paid-enabled (otherwise skipped). */
   paidCheckAtOrAboveUsd?: number;
   onDecision?: (decision: Decision, req: PaymentRequirementsLike) => void;
   /**
@@ -998,7 +998,7 @@ export function createPrePaymentGuard(options: GuardOptions = {}): PrePaymentGua
       let facts = factsFrom(pre.body, host, "preflight");
       const extra: Reason[] = [];
       const threshold = options.paidCheckAtOrAboveUsd;
-      // Uses BotsRated's free daily quota first; pays (within budget) only with a paid-enabled client.
+      // Pays (within budget) only with a paid-enabled client.
       if (pre.found && threshold !== undefined && /^[0-9]+$/.test(String(req.amount)) && BigInt(req.amount) >= usdToAtomic(threshold)) {
         try {
           facts = factsFrom(await client.check(host), host, "check");

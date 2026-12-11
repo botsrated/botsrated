@@ -6,7 +6,7 @@ Not affiliated with or endorsed by Microsoft; the name says what this package wo
 
 > Coding agents: the stack-by-stack attach recipe is [`llms-install.md` → When scaffolding x402 pay](https://github.com/botsrated/botsrated/blob/main/llms-install.md#when-scaffolding-x402-pay-coding-agents) (also a [Cursor rule](https://github.com/botsrated/botsrated/blob/main/.cursor/rules/botsrated-guard-attach.mdc) and an [agent skill](https://github.com/botsrated/botsrated/blob/main/docs/agent-skills/botsrated-guard-attach/SKILL.md)). The default path these attaches follow is [`docs/guard/default-middleware.md`](https://github.com/botsrated/botsrated/blob/main/docs/guard/default-middleware.md).
 
-Free. No key for local attach. Pairs with Microsoft Agent Framework. Not a second runtime. Published on PyPI. Paid checks are not required to attach.
+No key for local attach. Pairs with Microsoft Agent Framework. Not a second runtime. Published on PyPI. Paid checks are not required to attach.
 
 ```bash
 pip install agent-framework-botsrated
@@ -25,13 +25,13 @@ Chip halt (`strictModeHalt()` / `haltOn`) is not this attach. Omit `haltOn` and 
 
 Preflight and the guard surface signed receipt links (`receipt_url`). When org ledger is enabled, paid checks write there by default. No custody. Facts, not grades.
 
-Attach is pair-with. Free. No key for local attach. Not a second runtime.
+Attach is pair-with. No key for local attach. Not a second runtime.
 
 Live docs: [botsrated.com/docs/guard#microsoft-agent-framework](https://botsrated.com/docs/guard#microsoft-agent-framework).
 
 ## Install in 3 steps
 
-1. Free. No key for local attach. Install the published package: `pip install agent-framework-botsrated` (PyPI 0.1.6). That release includes the middleware, the check tool, and `attach_payment_guard`. It depends on `botsrated>=0.3.1,<0.4`. Paid checks are not required to attach.
+1. No key for local attach. Install the published package: `pip install agent-framework-botsrated` (PyPI 0.1.6). That release includes the middleware, the check tool, and `attach_payment_guard`. It depends on `botsrated>=0.3.1,<0.4`. Paid checks are not required to attach.
 2. Name the payment tools. Installing does not attach an x402 guard:
 ```python
 from agent_framework_botsrated import BotsRatedPaymentMiddleware
@@ -55,7 +55,7 @@ Omit `fail_mode` and the guard stays open. `"closed"` stops the payment when Bot
 
 ## Default install
 
-Pairs with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework). Payment-client wrap, and the existing function middleware for an opaque payment tool. Not an agent or workflow runtime. The guard is not a runtime. Free. No key for local attach.
+Pairs with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework). Payment-client wrap, and the existing function middleware for an opaque payment tool. Not an agent or workflow runtime. The guard is not a runtime. No key for local attach.
 
 **Status: published on PyPI: [`agent-framework-botsrated`](https://pypi.org/project/agent-framework-botsrated/) 0.1.6** (this release; includes the middleware, the check tool, and `attach_payment_guard`). It depends on [`botsrated`](https://pypi.org/project/botsrated/) `>=0.3.1,<0.4`. Omit `token` and `attach_payment_guard` reads `BOTSRATED_TOKEN`.
 
@@ -64,14 +64,14 @@ from agent_framework_botsrated import attach_payment_guard
 guard = attach_payment_guard(x402_client)
 ```
 
-Omit `preset` for warn only (`warn`). `carefulBuyer` blocks an unobserved payTo only when you select it (same stops as `policies.strict`). Omit `fail_mode` to stay open. Free preflight is `https://botsrated.com` only. No custody and no payment signing.
+Omit `preset` for warn only (`warn`). `carefulBuyer` blocks an unobserved payTo only when you select it (same stops as `policies.strict`). Omit `fail_mode` to stay open. Preflight is `https://botsrated.com` only (a $0.01 live lookup). No custody and no payment signing.
 
 ## What it checks
 
 Function middleware and a payment-client hook for [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) that check an
 x402 payment with [BotsRated](https://botsrated.com) **before pay**. BotsRated probes x402 sellers on
-Base and records which `payTo` wallet each one actually quoted. The check asks BotsRated's free preflight
-(no API key, no wallet) whether the `payTo` your agent is about to pay was observed for that seller.
+Base and records which `payTo` wallet each one actually quoted. The check asks BotsRated's preflight
+(a $0.01 live lookup) whether the `payTo` your agent is about to pay was observed for that seller.
 
 Maintained by BotsRated, not by Microsoft. Issues: https://github.com/botsrated/botsrated/issues/new
 
@@ -109,9 +109,9 @@ agent = Agent(
 )
 ```
 
-`BotsRatedPaymentMiddleware(["paid_tool"], preset="carefulBuyer", fail_mode="open", token=...)` builds that same guard when you do not already have one. It does not register x402 hooks. Only the named payment tools are checked. On a block, `on_block="raise"` raises `BotsRatedPaymentBlocked`. The default returns the blocked reason and does not run the tool. `botsrated_check_payment_tool()` is the free preflight and does not attach a guard.
+`BotsRatedPaymentMiddleware(["paid_tool"], preset="carefulBuyer", fail_mode="open", token=...)` builds that same guard when you do not already have one. It does not register x402 hooks. Only the named payment tools are checked. On a block, `on_block="raise"` raises `BotsRatedPaymentBlocked`. The default returns the blocked reason and does not run the tool. `botsrated_check_payment_tool()` is the preflight and does not attach a guard.
 
-`BotsRatedPaymentMiddleware(["paid_tool"])` with no guard, preset, fail_mode, or token keeps the existing free-preflight guard: an unobserved payTo is blocked, and an invalid payTo is blocked. Setting `fail_mode` or `token` without a `preset` keeps both of those blocks (`pay_to_mismatch="block"` and `pay_to_invalid="block"`). It does not switch the default to advice-only, and it does not change `fail_mode` (omit it to stay open). `preset="warn"` is warn only when selected.
+`BotsRatedPaymentMiddleware(["paid_tool"])` with no guard, preset, fail_mode, or token keeps the existing preflight guard: an unobserved payTo is blocked, and an invalid payTo is blocked. Setting `fail_mode` or `token` without a `preset` keeps both of those blocks (`pay_to_mismatch="block"` and `pay_to_invalid="block"`). It does not switch the default to advice-only, and it does not change `fail_mode` (omit it to stay open). `preset="warn"` is warn only when selected.
 
 ## Middleware: check payments before they run
 
@@ -166,12 +166,11 @@ agent = Agent(client=chat_client, tools=[botsrated_check_payment_tool(), pay_x40
 ```
 
 `botsrated_check_payment(url, pay_to, amount, network)` returns JSON with `action` (`allow`/`block`), `reasons` and
-`receipt_url`. It uses the free preflight only. It does not attach a guard.
+`receipt_url`. It uses the preflight only. It does not attach a guard.
 
 ## Hosted MCP server (no package needed)
 
-BotsRated also runs a remote MCP server (streamable HTTP, no auth). Its free tools include `preflight`, `coverage`,
-and `sample` (the live `tools/list` also has `check_mcp_setup`, `watch_free`, `what_changed`, `find`, `seller_self_check`, and `seller_announce`):
+BotsRated also runs a remote MCP server (streamable HTTP, no auth). The live `tools/list` is authoritative (live lookups such as `preflight` are $0.01 each and answer `payment_required` until paid):
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -185,15 +184,15 @@ async with botsrated_mcp:
     result = await Agent(client=chat_client, tools=[botsrated_mcp]).run("Is api.agentweather.io a known x402 seller?")
 ```
 
-The paid lookups (`check` $0.01, `report` $0.002, `best` $0.01 USDC on Base) are not used by this package unless you pass a paid-enabled `BotsRatedClient` to the guard. `check` shares the free daily calls (5 per client IP per UTC day, 25 with a free API key) with HTTP `GET /v1/check`. MCP `report` and `best` are paid from the first call; the first 3 reports per UTC day are free only on HTTP `GET /v1/report/{host}`.
+The paid lookups (`check` $0.01, `report` $0.01, `best` $0.01 USDC on Base) are not used by this package unless you pass a paid-enabled `BotsRatedClient` to the guard. There is no free quota.
 
 ## Run the example and tests
 
 ```bash
 pip install -e ".[mcp]" pytest pytest-asyncio respx
-python examples/quickstart.py   # scripted model, real free preflight, stub payment
+python examples/quickstart.py   # scripted model, real preflight, stub payment
 pytest -m "not live"            # offline; no network and no provider call
-pytest -m live                  # real free BotsRated preflight + hosted MCP server; nothing is paid
+pytest -m live                  # real BotsRated preflight + hosted MCP server; nothing is paid
 ```
 
 `examples/quickstart.py` uses a scripted chat client instead of a model, so it runs without an API key. One payment

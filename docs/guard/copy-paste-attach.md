@@ -1,10 +1,10 @@
 # Copy-paste attach
 
-Three pastes. TypeScript and Python attach on the x402 client you already have. Curl reads the free preflight and can save a policy. Curl does not attach.
+Three pastes. TypeScript and Python attach on the x402 client you already have. Curl reads the preflight and can save a policy. Curl does not attach.
 
 Path: [`default-middleware.md`](default-middleware.md) — hook → measured seller facts → your policy pass / fail receipt → Desk / alerts handoff.
 
-Guard pairs with that client. It does not replace the host runtime. Free. No key for local attach. Facts, chips, and signed receipt links. Not a rating. Guard does not hold funds.
+Guard pairs with that client. It does not replace the host runtime. No key for local attach. Facts, chips, and signed receipt links. Not a rating. Guard does not hold funds.
 
 Omit `preset` for warn only. Omit `failMode` / `fail_mode` to stay open. `failOpen` stays true. Constructor presets are `warn`, `carefulBuyer`, and `dry-run-only`. `strict` is `policies.strict` (Python: `POLICIES["strict"]`), not a preset. `fail_mode: "closed"` on a policy does not set `failOpen` to false ([`fail-mode.md`](fail-mode.md)).
 
@@ -48,7 +48,7 @@ paid_get = guard.wrap_get(session.get)  # or guard.wrap_async_get(http.get)
 
 Curl does not attach. There is no attach API on this path.
 
-Free preflight (no key). `url` is the seller host name. The request sends only that name.
+Preflight (a $0.01 live lookup). `url` is the seller host name. The request sends only that name.
 
 ```bash
 curl -sS "https://botsrated.com/v1/preflight?url=api.agentweather.io"

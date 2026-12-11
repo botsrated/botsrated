@@ -34,7 +34,7 @@ The tool definition is `GUARD_CHECK_TOOL` in `worker/src/guard_check.ts`. Tests 
 
 ## Attach, and the SDK $1 default
 
-Free local attach stays `createPaymentGuard()` with `failOpen` defaulting true. `guardAttach` is an extra call surface for a customer policy. It does not replace that guard and it does not change the default.
+Local attach stays `createPaymentGuard()` with `failOpen` defaulting true. `guardAttach` is an extra call surface for a customer policy. It does not replace that guard and it does not change the default.
 
 ```ts
 import { guardAttach } from "@botsrated/x402-preflight/guard-attach";

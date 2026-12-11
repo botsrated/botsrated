@@ -2,7 +2,7 @@
 
 ## Install in 3 steps
 
-1. Install: `pip install "botsrated[x402]"` (this README is for 0.3.6).
+1. Install: `pip install "botsrated[x402]"` (this README is for 0.3.7).
 2. Attach to your x402 client (omit `preset` for warn only; omit `fail_mode` to stay open):
 ```python
 from botsrated import PaymentGuard
@@ -12,7 +12,7 @@ paid_get = guard.wrap_get(session.get)  # or guard.wrap_async_get(http.get)
 ```
 3. Omit `preset`, or call `PaymentGuard()`, for warn only. That never stops a payment. Pick `preset="carefulBuyer"` only when you want it (same stops as `POLICIES["strict"]`; stops an unobserved payTo). `strict` is not a preset name. Omit `fail_mode` inside `remote_policy` to stay open. `"closed"` stops the payment when BotsRated or your policy cannot answer. A missing decision is never a pass. A remote pass never clears a local block.
 
-Same paste in TypeScript / JS, Python, and curl (curl reads free preflight facts and does not attach): [`docs/guard/copy-paste-attach.md`](../../docs/guard/copy-paste-attach.md).
+Same paste in TypeScript / JS, Python, and curl (curl reads preflight facts, a $0.01 live lookup, and does not attach): [`docs/guard/copy-paste-attach.md`](../../docs/guard/copy-paste-attach.md).
 
 `BOTSRATED_TOKEN` is optional. Framework attaches read it when `token` is omitted and send it only as `remote_policy` on botsrated 0.3.0 and later, never as a bare string. A configured token on a core without `parse_remote_policy` raises and is not dropped. The policy decision is not signed. Get a token in [Desk](https://botsrated.com/desk). Nothing defaults you to closed.
 
@@ -27,11 +27,11 @@ The BotsRated **payment guard** for x402 clients, plus a simpler pre-payment che
 
 It lowers the chance of paying the wrong address or paying twice; it can't rule either out.
 
-**Status: this README is for 0.3.6.** 0.3.6 is a fix release: the paid-report price ceiling is now the published $0.01 (0.3.5 refused every report quote above $0.002); also a `PaymentGuardPolicy` or `GuardPolicy` with a rule value that cannot be read now raises `ValueError` instead of silently allowing, and x402 v1 quotes are read from `maxAmountRequired` when `amount` is absent. 0.3.5 was a fix release. It raises the paid-check price ceiling to the published $0.01 (0.3.4 refused every real check quote), compares Solana payTo addresses in `PaymentGuard` (0.3.4 compared only hex addresses), adds the `network_not_observed` rule (warns by default, blocks on strict) for a quote on a network BotsRated has not recorded for that host, makes strict block a malformed Solana payTo, stops following redirects, sends the policy token over https only, and adds `botsrated.attach` (one shared `attach_payment_guard`). Details are in the [changelog](https://github.com/botsrated/botsrated/blob/main/CHANGELOG.md). 0.3.4 (19 November 2026) was a docs-only release. 0.3.2 added `repeat_payment`, `delivery_check`, `payto_base58_format`, and `quote_above_listing`. Each warns by default. None of them is a new default block. `replay_tested` stays false.
+**Status: this README is for 0.3.7.** 0.3.7 is a docs-only release: the README and doc comments now describe BotsRated's current pricing; there is no guard behavior change. 0.3.6 was a fix release: the paid-report price ceiling is now the published $0.01 (0.3.5 refused every report quote above $0.002); also a `PaymentGuardPolicy` or `GuardPolicy` with a rule value that cannot be read now raises `ValueError` instead of silently allowing, and x402 v1 quotes are read from `maxAmountRequired` when `amount` is absent. 0.3.5 was a fix release. It raises the paid-check price ceiling to the published $0.01 (0.3.4 refused every real check quote), compares Solana payTo addresses in `PaymentGuard` (0.3.4 compared only hex addresses), adds the `network_not_observed` rule (warns by default, blocks on strict) for a quote on a network BotsRated has not recorded for that host, makes strict block a malformed Solana payTo, stops following redirects, sends the policy token over https only, and adds `botsrated.attach` (one shared `attach_payment_guard`). Details are in the [changelog](https://github.com/botsrated/botsrated/blob/main/CHANGELOG.md). 0.3.4 (19 November 2026) was a docs-only release. 0.3.2 added `repeat_payment`, `delivery_check`, `payto_base58_format`, and `quote_above_listing`. Each warns by default. None of them is a new default block. `replay_tested` stays false.
 
 **What this does and doesn't do.** This package checks facts BotsRated measured about a seller before your agent signs, adds a retry key to the payment request, and reads the blockchain to see whether a payment already settled. It can't promise that a payment is right, that a seller will deliver, or that you'll never pay twice: a retry key only stops a second charge if the seller supports the x402 `payment-identifier` extension, and on-chain reads can be late or fail. You choose the rules that stop a payment, and you remain responsible for what your agent pays. Provided under the MIT license, "as is", without warranty.
 
-**Hosted checks.** By default (`hosted=True`) this package calls BotsRated's preflight (`https://botsrated.com/v1/preflight`; free, no key, rate limits) and sends it **only the seller's host name** (never the path, query, wallet, amount, nonce, payment header or request body). Those calls are covered by the BotsRated Terms (https://botsrated.com/terms) and Privacy Policy (https://botsrated.com/privacy), not by the MIT license. `hosted=False` turns hosted checks off: nothing is then sent to botsrated.com, and only the local checks, the retry key and the on-chain check (which goes only to the RPCs you set) run.
+**Hosted checks.** By default (`hosted=True`) this package calls BotsRated's preflight (`https://botsrated.com/v1/preflight`, a $0.01 live lookup paid per call with x402 or with prepaid credits; see https://botsrated.com/pricing) and sends it **only the seller's host name** (never the path, query, wallet, amount, nonce, payment header or request body). Those calls are covered by the BotsRated Terms (https://botsrated.com/terms) and Privacy Policy (https://botsrated.com/privacy), not by the MIT license. This release sends no payment or API key with that call, so BotsRated answers HTTP 402, the hosted lookup returns no facts, and the decision follows `fail_open` (default true: the payment is allowed and the reason `botsrated_unreachable` is recorded). The local checks, the retry key and the on-chain check do not depend on it. `hosted=False` turns hosted checks off: nothing is then sent to botsrated.com, and only the local checks, the retry key and the on-chain check (which goes only to the RPCs you set) run.
 
 ## Install
 
@@ -228,7 +228,7 @@ seller that honors the extension can answer a retry from its cache (or refuse a 
 instead of charging again.
 
 A retry key only stops a second charge if the seller supports it. In BotsRated's own probes on Oct 24, 2026,
-about 2.2% of seller hosts (81 of 3,739 in our probe database) advertised `payment-identifier` in their 402, and 6
+only a small share of the seller hosts we measured advertised `payment-identifier` in their 402, and only a few
 of them required it.
 Elsewhere the guard adds nothing.
 
@@ -355,8 +355,8 @@ botsrated = BotsRatedClient(budget_usd="0.05", x402_client=client)   # signs onl
 guard = PrePaymentGuard(botsrated, paid_check_at_or_above_usd=0.25)
 client.on_before_payment_creation(guard.x402_hook)
 
-botsrated.check("seller.example")     # $0.01 (first 5 per client IP per UTC day free, 25 with a free API key; shared with MCP check)
-botsrated.report("seller.example")    # $0.01 (first 3 per client IP per UTC day free on HTTP GET /v1/report only; MCP report is paid from the first call)
+botsrated.check("seller.example")     # $0.01 live lookup
+botsrated.report("seller.example")    # $0.01 live lookup
 botsrated.best("web search")          # $0.01
 ```
 
@@ -368,12 +368,9 @@ the allowlisted fields only (scheme, network, asset, amount, payTo, maxTimeoutSe
 itself, so register the guard on the same x402 client so the re-served 402 is checked again before signing.
 
 How paid calls work:
-- Free daily quota (`FREE_DAILY_QUOTA`; the server's `free_quota` block is what counts): the first 5 `/v1/check` (25 with a free API key) and 3 `/v1/report` calls per client IP per UTC day are
-  served free (200 with `charged: false` and a `free_quota` block). The client asks unpaid first, so
-  inside the quota nothing is paid and the budget is untouched; `check()`/`report()` also work without
-  a budget until the quota is used up (then `paid_disabled`). `client.last_free_quota` shows what is left.
-  `/v1/best` has no free quota. Preflight stays free, no key, rate limits.
-- Otherwise the client reads the 402 quote unpaid first. It accepts the quote only if **every** option is `exact` USDC on Base to BotsRated's payTo
+- Pricing: every BotsRated live lookup (`check`, `report`, `best`) is $0.01 and there is no free quota. The client asks unpaid first and
+  reads the 402 quote; `check()`/`report()`/`best()` raise `paid_disabled` unless the client was created with a budget.
+- The client accepts the quote only if **every** option is `exact` USDC on Base to BotsRated's payTo
   `0x7F936f42F46B6c4Cbd3242cF8A1759dfe829E349`, at or below the published price.
 - The amount is reserved from the budget before paying. If the paid call fails or raises, it stays counted
   (the payment may already have settled), so the budget is a hard ceiling.

@@ -1,11 +1,11 @@
 # BotsRated integrations (pre-payment checks for x402 buyers)
 
-These are small client packages that check an x402 seller with BotsRated before an agent pays it. The free
-preflight runs by default. The `/v1/check` ($0.01 USDC on Base after 5 free per UTC day, or 25 with a free API key) is opt-in and stays within a budget
+These are small client packages that check an x402 seller with BotsRated before an agent pays it. The hosted
+preflight and `/v1/check` are $0.01 live lookups (x402 USDC on Base, or prepaid credits; see https://botsrated.com/pricing). Paid lookups are opt-in and stay within a budget
 the user sets.
 
 **Status: this release.** Versions named here are the ones these packages publish.
-PyPI: [`botsrated`](https://pypi.org/project/botsrated/) 0.3.6,
+PyPI: [`botsrated`](https://pypi.org/project/botsrated/) 0.3.7,
 [`langchain-botsrated`](https://pypi.org/project/langchain-botsrated/) 0.1.6 (includes `attach_payment_guard`),
 [`llama-index-tools-botsrated`](https://pypi.org/project/llama-index-tools-botsrated/) 0.1.6 (includes `attach_payment_guard`),
 [`agent-framework-botsrated`](https://pypi.org/project/agent-framework-botsrated/) 0.1.6 (middleware, check tool, and `attach_payment_guard`),
@@ -14,35 +14,35 @@ PyPI: [`botsrated`](https://pypi.org/project/botsrated/) 0.3.6,
 [`llama-stack-botsrated`](https://pypi.org/project/llama-stack-botsrated/) 0.1.1 (includes `attach_payment_guard`),
 [`google-adk-botsrated`](https://pypi.org/project/google-adk-botsrated/) 0.1.1 (includes `attach_payment_guard`),
 [`crewai-botsrated`](https://pypi.org/project/crewai-botsrated/) 0.1.1 (includes `attach_payment_guard`).
-npm: [`@botsrated/x402-preflight`](https://www.npmjs.com/package/@botsrated/x402-preflight) 0.3.6,
+npm: [`@botsrated/x402-preflight`](https://www.npmjs.com/package/@botsrated/x402-preflight) 0.3.7,
 [`@botsrated/ai-sdk`](https://www.npmjs.com/package/@botsrated/ai-sdk) 0.1.3 (includes `attachPaymentGuard`).
 Pydantic AI and `@botsrated/mastra` are not on a registry. Those two attach today with `pip install "botsrated[x402]"` or `npm install @botsrated/x402-preflight`. Production publishes use GitHub OIDC only.
 
 ## LIVE wedges (one-click Guard attach)
 
-Pair-with only — not a second runtime. Free. No key for local attach. Preflight and the guard surface signed receipt links (`receipt_url`). When org ledger is enabled, paid checks write there by default. No custody. Facts, not grades.
+Pair-with only — not a second runtime. The packages are MIT-licensed; no key for local attach. Preflight and the guard surface signed receipt links (`receipt_url`). When org ledger is enabled, paid checks write there by default. No custody. Facts, not grades.
 
 Coding agents that scaffold an x402 pay client follow [`llms-install.md`](../llms-install.md#when-scaffolding-x402-pay-coding-agents) (section “When scaffolding x402 pay (coding agents)”). Same recipe: Cursor rule [`.cursor/rules/botsrated-guard-attach.mdc`](../.cursor/rules/botsrated-guard-attach.mdc) · agent skill [`docs/agent-skills/botsrated-guard-attach/SKILL.md`](../docs/agent-skills/botsrated-guard-attach/SKILL.md).
 
 Default path every attach below follows (hook → measured seller facts → your policy pass / fail receipt → Desk / alerts handoff): [`docs/guard/default-middleware.md`](../docs/guard/default-middleware.md).
 
-- [LangChain](langchain/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#langchain) — Free. No key for local attach. `pip install langchain-botsrated` (PyPI 0.1.6). Omit `token` and the guard reads `BOTSRATED_TOKEN`.
-- [OpenAI Agents](openai-agents/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#openai-agents) — Free. No key for local attach. `pip install botsrated-openai-agents` (PyPI 0.1.1, `attach_payment_guard`)
-- [LangGraph](langgraph/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#langgraph) — Free. No key for local attach. `pip install langgraph-botsrated` (PyPI 0.1.1, `attach_payment_guard`)
-- [Llama Stack](llama-stack/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#llama-stack) — Free. No key for local attach. `pip install llama-stack-botsrated` (PyPI 0.1.1, `attach_payment_guard`)
-- [Google ADK](google-adk/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#google-adk) — Free. No key for local attach. `pip install google-adk-botsrated` (PyPI 0.1.1, `attach_payment_guard`). Google ADK stays the runtime.
-- [CrewAI](crewai/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#crewai) — Free. No key for local attach. `pip install crewai-botsrated` (PyPI 0.1.1, `attach_payment_guard`). CrewAI stays the runtime.
+- [LangChain](langchain/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#langchain) — No key for local attach. `pip install langchain-botsrated` (PyPI 0.1.6). Omit `token` and the guard reads `BOTSRATED_TOKEN`.
+- [OpenAI Agents](openai-agents/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#openai-agents) — No key for local attach. `pip install botsrated-openai-agents` (PyPI 0.1.1, `attach_payment_guard`)
+- [LangGraph](langgraph/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#langgraph) — No key for local attach. `pip install langgraph-botsrated` (PyPI 0.1.1, `attach_payment_guard`)
+- [Llama Stack](llama-stack/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#llama-stack) — No key for local attach. `pip install llama-stack-botsrated` (PyPI 0.1.1, `attach_payment_guard`)
+- [Google ADK](google-adk/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#google-adk) — No key for local attach. `pip install google-adk-botsrated` (PyPI 0.1.1, `attach_payment_guard`). Google ADK stays the runtime.
+- [CrewAI](crewai/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#crewai) — No key for local attach. `pip install crewai-botsrated` (PyPI 0.1.1, `attach_payment_guard`). CrewAI stays the runtime.
 
 ## Published pair-with (one-click)
 
-- [LlamaIndex](llamaindex/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#llamaindex) — Free. No key for local attach. `pip install llama-index-tools-botsrated` (PyPI 0.1.6). This package does not read `BOTSRATED_TOKEN`; pass `token=` when you use Desk policy.
-- [Microsoft Agent Framework](microsoft-agent-framework/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#microsoft-agent-framework) — Free. No key for local attach. `pip install agent-framework-botsrated` (PyPI 0.1.6). Omit `token` and the guard reads `BOTSRATED_TOKEN`.
+- [LlamaIndex](llamaindex/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#llamaindex) — No key for local attach. `pip install llama-index-tools-botsrated` (PyPI 0.1.6). This package does not read `BOTSRATED_TOKEN`; pass `token=` when you use Desk policy.
+- [Microsoft Agent Framework](microsoft-agent-framework/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#microsoft-agent-framework) — No key for local attach. `pip install agent-framework-botsrated` (PyPI 0.1.6). Omit `token` and the guard reads `BOTSRATED_TOKEN`.
 
 ## Other pair-with
 
-- [Vercel AI SDK](vercel-ai-sdk/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#vercel-ai-sdk) — Free. No key for local attach. `npm install @botsrated/ai-sdk` (npm 0.1.3, `attachPaymentGuard`). The npm registry README may still say the package is publishing soon; measured version is 0.1.3. Payment-client wrap only. The Vercel AI SDK stays the runtime.
-- [Pydantic AI](pydantic-ai/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#pydantic-ai) — Free. No key for local attach. `pip install "botsrated[x402]"` then `PaymentGuard`. Pair-with package not on PyPI yet. Not an agent or graph runtime.
-- [Mastra](mastra/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#mastra) — Free. No key for local attach. `npm install @botsrated/x402-preflight` then `createPaymentGuard`. `@botsrated/mastra` is not on npm. Not an agent, workflow, or tool runtime.
+- [Vercel AI SDK](vercel-ai-sdk/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#vercel-ai-sdk) — No key for local attach. `npm install @botsrated/ai-sdk` (npm 0.1.3, `attachPaymentGuard`). The npm registry README may still say the package is publishing soon; measured version is 0.1.3. Payment-client wrap only. The Vercel AI SDK stays the runtime.
+- [Pydantic AI](pydantic-ai/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#pydantic-ai) — No key for local attach. `pip install "botsrated[x402]"` then `PaymentGuard`. Pair-with package not on PyPI yet. Not an agent or graph runtime.
+- [Mastra](mastra/README.md#one-click-attach) · [Live docs](https://botsrated.com/docs/guard#mastra) — No key for local attach. `npm install @botsrated/x402-preflight` then `createPaymentGuard`. `@botsrated/mastra` is not on npm. Not an agent, workflow, or tool runtime.
 
 Paid BotsRated lookups sign only a one-shot EIP-3009 USDC payment rebuilt from allowlisted quote fields
 (`x402_client=` in Python, `paid: { x402Client }` in TypeScript). A quote asking for Permit2
@@ -51,9 +51,9 @@ Paid BotsRated lookups sign only a one-shot EIP-3009 USDC payment rebuilt from a
 
 | Directory | Package | For |
 |---|---|---|
-| `x402-client/` | `@botsrated/x402-preflight` (npm 0.3.6) | payment guard (x402 hooks + `payment-identifier` retry key + read-only on-chain state), `@x402/core` `onBeforePaymentCreation` guard, `@x402/mcp` `onPaymentRequested` approver, client |
+| `x402-client/` | `@botsrated/x402-preflight` (npm 0.3.7) | payment guard (x402 hooks + `payment-identifier` retry key + read-only on-chain state), `@x402/core` `onBeforePaymentCreation` guard, `@x402/mcp` `onPaymentRequested` approver, client |
 | [`vercel-ai-sdk/`](vercel-ai-sdk/) | `@botsrated/ai-sdk` (npm 0.1.3) | Vercel AI SDK: `attachPaymentGuard` on the caller's x402 client. Pairs with the Vercel AI SDK; not a generation runtime. Omit `preset` for warn only |
-| `python-core/` | `botsrated` (PyPI 0.3.6) | payment guard, client + guard + Python `x402` `on_before_payment_creation` hook |
+| `python-core/` | `botsrated` (PyPI 0.3.7) | payment guard, client + guard + Python `x402` `on_before_payment_creation` hook |
 | `langchain/` | `langchain-botsrated` (PyPI 0.1.6) | LangChain tools |
 | [`langgraph/`](langgraph/) | `langgraph-botsrated` (PyPI 0.1.1) | LangGraph: `attach_payment_guard` on the caller's x402 client, plus an optional pre-pay node helper. Pairs with LangGraph; not a graph runtime. Omit `preset` for warn only |
 | [`google-adk/`](google-adk/) | `google-adk-botsrated` (PyPI 0.1.1) | Google ADK: `attach_payment_guard` on the caller's x402 client, plus an optional `before_tool_callback` for opaque paid tools. Pairs with Google ADK; not an agent runtime. Omit `preset` for warn only |

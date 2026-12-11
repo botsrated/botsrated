@@ -2,7 +2,7 @@
 
 ## Install in 3 steps
 
-1. Install: `npm install @botsrated/x402-preflight` (this README is for 0.3.6).
+1. Install: `npm install @botsrated/x402-preflight` (this README is for 0.3.7).
 2. Attach to your x402 client (omit `preset` for warn only; omit `failMode` to stay open):
 ```ts
 import { createPaymentGuard } from "@botsrated/x402-preflight/payment-guard";
@@ -12,7 +12,7 @@ const paidFetch = guard.wrapFetch(payingFetch); // payingFetch already pays, e.g
 ```
 3. Omit `preset`, or call `createPaymentGuard()`, for warn only. That never stops a payment. Pick `preset: "carefulBuyer"` only when you want it (same stops as `policies.strict`; stops an unobserved payTo). `strict` is not a preset name. Omit `failMode` inside `remotePolicy` to stay open. `"closed"` stops the payment when BotsRated or your policy cannot answer. A missing decision is never a pass. A remote pass never clears a local block.
 
-Same paste in TypeScript / JS, Python, and curl (curl reads free preflight facts and does not attach): [`docs/guard/copy-paste-attach.md`](../../docs/guard/copy-paste-attach.md).
+Same paste in TypeScript / JS, Python, and curl (curl reads preflight facts, a $0.01 live lookup, and does not attach): [`docs/guard/copy-paste-attach.md`](../../docs/guard/copy-paste-attach.md).
 
 `BOTSRATED_TOKEN` is optional. Framework attaches read it when `token` is omitted and send it only as `remotePolicy` on `@botsrated/x402-preflight` 0.3.0 and later, never as a bare string. A configured token on a core without `normalizeRemotePolicy` raises and is not dropped. The policy decision is not signed. Get a token in [Desk](https://botsrated.com/desk). Nothing defaults you to closed.
 
@@ -20,7 +20,7 @@ Same paste in TypeScript / JS, Python, and curl (curl reads free preflight facts
 
 The default path (hook → measured seller facts → your policy pass / fail receipt → Desk / alerts handoff) is [`docs/guard/default-middleware.md`](../../docs/guard/default-middleware.md).
 
-`createPaymentGuard()` stays the free local attach. `failOpen` still defaults to true. `guardAttach` adds a pass or fail of **your** policy on the signed amount, payTo, network, and `resource.url` host. It does not replace the client, and it does not change the SDK `$1` spend cap. `fail_mode: "closed"` does not set `failOpen: false`. Wording is in `docs/guard/fail-mode.md`. The receipt shape is `docs/guard/policy-receipt-v1.md`.
+`createPaymentGuard()` stays the local attach (MIT-licensed, no key). `failOpen` still defaults to true. `guardAttach` adds a pass or fail of **your** policy on the signed amount, payTo, network, and `resource.url` host. It does not replace the client, and it does not change the SDK `$1` spend cap. `fail_mode: "closed"` does not set `failOpen: false`. Wording is in `docs/guard/fail-mode.md`. The receipt shape is `docs/guard/policy-receipt-v1.md`.
 
 ```ts
 import { guardAttach } from "@botsrated/x402-preflight/guard-attach";
@@ -56,11 +56,11 @@ The BotsRated **payment guard** for x402 clients, plus a simpler pre-payment che
 
 It lowers the chance of paying the wrong address or paying twice; it can't rule either out.
 
-**Status: this README is for 0.3.6.** 0.3.6 is a fix release: the paid-report price ceiling is now the published $0.01 (0.3.5 refused every report quote above $0.002); `guardAttach()` throws a `TypeError` at attach when the customer policy cannot be read instead of letting payments go ahead; policy `pay_to` accepts Solana base58 addresses; an x402 v1 quote's `maxAmountRequired` is read when `amount` is absent, so the amount cap applies; and the offline receipt verifier (`@botsrated/x402-preflight/verify-receipt`) now accepts correctly signed receipts from a probe that was re-checked once after a timeout or network error (`first_attempt`, SPEC §4.2 re-check rule); the signature still covers every field. 0.3.5 was a fix release. It raises the paid-check price ceiling to the published $0.01 (0.3.4 refused every real check quote), stops a customer policy from being skipped when a field cannot be read, adds the `networkNotObserved` rule (warns by default, blocks on strict) for a quote on a network BotsRated has not recorded for that host, makes strict block a malformed Solana payTo, sends the policy token over https only, and hardens the offline receipt verifier. Details are in the [changelog](https://github.com/botsrated/botsrated/blob/main/CHANGELOG.md). 0.3.4 (19 November 2026) was a docs-only release. 0.3.2 added `repeat_payment`, `delivery_check`, `payto_base58_format`, and `quote_above_listing`. Each warns by default. None of them is a new default block. `replay_tested` stays false.
+**Status: this README is for 0.3.7.** 0.3.7 is a docs-only release: the README and doc comments now describe BotsRated's current pricing; there is no guard behavior change. 0.3.6 was a fix release: the paid-report price ceiling is now the published $0.01 (0.3.5 refused every report quote above $0.002); `guardAttach()` throws a `TypeError` at attach when the customer policy cannot be read instead of letting payments go ahead; policy `pay_to` accepts Solana base58 addresses; an x402 v1 quote's `maxAmountRequired` is read when `amount` is absent, so the amount cap applies; and the offline receipt verifier (`@botsrated/x402-preflight/verify-receipt`) now accepts correctly signed receipts from a probe that was re-checked once after a timeout or network error (`first_attempt`, SPEC §4.2 re-check rule); the signature still covers every field. 0.3.5 was a fix release. It raises the paid-check price ceiling to the published $0.01 (0.3.4 refused every real check quote), stops a customer policy from being skipped when a field cannot be read, adds the `networkNotObserved` rule (warns by default, blocks on strict) for a quote on a network BotsRated has not recorded for that host, makes strict block a malformed Solana payTo, sends the policy token over https only, and hardens the offline receipt verifier. Details are in the [changelog](https://github.com/botsrated/botsrated/blob/main/CHANGELOG.md). 0.3.4 (19 November 2026) was a docs-only release. 0.3.2 added `repeat_payment`, `delivery_check`, `payto_base58_format`, and `quote_above_listing`. Each warns by default. None of them is a new default block. `replay_tested` stays false.
 
 **What this does and doesn't do.** This package checks facts BotsRated measured about a seller before your agent signs, adds a retry key to the payment request, and reads the blockchain to see whether a payment already settled. It can't promise that a payment is right, that a seller will deliver, or that you'll never pay twice: a retry key only stops a second charge if the seller supports the x402 `payment-identifier` extension, and on-chain reads can be late or fail. You choose the rules that stop a payment, and you remain responsible for what your agent pays. Provided under the MIT license, "as is", without warranty.
 
-**Hosted checks.** By default (`hosted: true`) this package calls BotsRated's preflight (`https://botsrated.com/v1/preflight`; free, no key, rate limits) and sends it **only the seller's host name** (never the path, query, wallet, amount, nonce, payment header or request body). Those calls are covered by the BotsRated Terms (https://botsrated.com/terms) and Privacy Policy (https://botsrated.com/privacy), not by the MIT license. `hosted: false` turns hosted checks off: nothing is then sent to botsrated.com, and only the local checks, the retry key and the on-chain check (which goes only to the RPCs you set) run.
+**Hosted checks.** By default (`hosted: true`) this package calls BotsRated's preflight (`https://botsrated.com/v1/preflight`, a $0.01 live lookup paid per call with x402 or with prepaid credits; see https://botsrated.com/pricing) and sends it **only the seller's host name** (never the path, query, wallet, amount, nonce, payment header or request body). Those calls are covered by the BotsRated Terms (https://botsrated.com/terms) and Privacy Policy (https://botsrated.com/privacy), not by the MIT license. This release sends no payment or API key with that call, so BotsRated answers HTTP 402, the hosted lookup returns no facts, and the decision follows `failOpen` (default true: the payment is allowed and the reason `botsrated_unreachable` is recorded). The local checks, the retry key and the on-chain check do not depend on it. `hosted: false` turns hosted checks off: nothing is then sent to botsrated.com, and only the local checks, the retry key and the on-chain check (which goes only to the RPCs you set) run.
 
 ## Install
 
@@ -76,7 +76,7 @@ of the x402 client you pass in.
 You set the thresholds. The guard compares the payment with facts BotsRated measured and, when the preflight included
 one, a receipt link.
 
-Free preflight returns a receipt link (`latest_probe.receipt_url`, or `servers[].latest_receipt_url` for an MCP host, including `?mcp=&day=&s=`). Check that signature with `node spec/verify.mjs '<receipt_url>'` from a checkout of `spec/` (`verify.mjs` plus `verify-core.mjs` and `verify-node.mjs`). Wallets, routers, and MCP clients call the same check offline: `import { verifyReceipt } from "@botsrated/x402-preflight/verify-receipt"`. The package includes the verifier. Status is `signature valid`, `signature invalid`, `key unknown`, or `redacted copy`. A copy with `withheld_fields` or `withheld_note` is `redacted copy`: not offline-verifiable. Check the stored record with `GET /v1/verify`. A match is this record only. It is not a rating of the seller. The call does not fetch. The receipt page uses that same check. It is live on the host (`Content-Security-Policy`, `/spec/verify-browser.mjs`, and `/spec/verify-core.mjs`).
+A preflight answer includes a receipt link (`latest_probe.receipt_url`, or `servers[].latest_receipt_url` for an MCP host, including `?mcp=&day=&s=`). Check that signature with `node spec/verify.mjs '<receipt_url>'` from a checkout of `spec/` (`verify.mjs` plus `verify-core.mjs` and `verify-node.mjs`). Wallets, routers, and MCP clients call the same check offline: `import { verifyReceipt } from "@botsrated/x402-preflight/verify-receipt"`. The package includes the verifier. Status is `signature valid`, `signature invalid`, `key unknown`, or `redacted copy`. A copy with `withheld_fields` or `withheld_note` is `redacted copy`: not offline-verifiable. Check the stored record with `GET /v1/verify`. A match is this record only. It is not a rating of the seller. The call does not fetch. The receipt page uses that same check. It is live on the host (`Content-Security-Policy`, `/spec/verify-browser.mjs`, and `/spec/verify-core.mjs`).
 
 ```js
 import { verifyReceipt } from "@botsrated/x402-preflight/verify-receipt";
@@ -262,7 +262,7 @@ seller that honors the extension can answer a retry from its cache (or refuse a 
 instead of charging again.
 
 A retry key only stops a second charge if the seller supports it. In BotsRated's own probes on Oct 24, 2026,
-about 2.2% of seller hosts (81 of 3,739 in our probe database) advertised `payment-identifier` in their 402, and 6
+only a small share of the seller hosts we measured advertised `payment-identifier` in their 402, and only a few
 of them required it.
 Elsewhere the guard adds nothing.
 
@@ -349,7 +349,7 @@ import { createPrePaymentGuard, strictGuardPolicy } from "@botsrated/x402-prefli
 const client = new x402Client();
 registerExactEvmScheme(client, { signer });
 
-const guard = createPrePaymentGuard({ policy: strictGuardPolicy }); // free preflight only; the policy is your choice
+const guard = createPrePaymentGuard({ policy: strictGuardPolicy }); // preflight only; the policy is your choice
 client.onBeforePaymentCreation(guard.beforePaymentCreation);
 
 // wrapFetch tells the guard which URL is actually being paid (since 0.1.3)
@@ -425,8 +425,8 @@ const botsrated = new BotsRatedClient({
 const guard = createPrePaymentGuard({ client: botsrated, paidCheckAtOrAboveUsd: 0.25 });
 client.onBeforePaymentCreation(guard.beforePaymentCreation);
 
-await botsrated.check("seller.example");            // $0.01 (first 5 per client IP per UTC day free, 25 with a free API key; shared with MCP check)
-await botsrated.report("seller.example");           // $0.01 (first 3 per client IP per UTC day free on HTTP GET /v1/report only; MCP report is paid from the first call)
+await botsrated.check("seller.example");            // $0.01 live lookup
+await botsrated.report("seller.example");           // $0.01 live lookup
 await botsrated.best("web search", { sort: "price" }); // $0.01
 ```
 
@@ -437,12 +437,9 @@ await botsrated.best("web search", { sort: "price" }); // $0.01
   settle and the reservation is released (`payment_not_created`). The older
   `fetchWithPayment: wrapFetchWithPayment(fetch, client)` still works, but it re-reads the 402 itself, so
   register the guard on the same `x402Client` so that re-served 402 is checked again before signing.
-- Free daily quota (`FREE_DAILY_QUOTA`; the server's `free_quota` block is what counts): BotsRated serves the first 5 `/v1/check` (25 with a free API key) and 3 `/v1/report` calls per client IP
-  per UTC day free (200 with `charged: false` and a `free_quota` block). The client asks unpaid
-  first, so inside the quota nothing is paid and the budget is untouched; `check()`/`report()` work
-  even without `paid` until the quota is used up (then they throw `paid_disabled`).
-  `client.lastFreeQuota` shows the remaining quota. `/v1/best` has no free quota. Preflight stays free, no key, rate limits.
-- Otherwise the client reads the 402 quote unpaid first. It accepts it only if **every** option is `exact` USDC on Base (`eip155:8453`)
+- Pricing: every BotsRated live lookup (`check`, `report`, `best`) is $0.01 and there is no free quota. The client asks unpaid first and
+  reads the 402 quote; `check()`/`report()`/`best()` throw `paid_disabled` unless the client was created with `paid`.
+- The client accepts the quote only if **every** option is `exact` USDC on Base (`eip155:8453`)
   to BotsRated's payTo `0x7F936f42F46B6c4Cbd3242cF8A1759dfe829E349`, at or below the published price.
 - Only a one-shot EIP-3009 payment is accepted: an option whose `extra` holds anything beyond the token's
   `name`/`version` (e.g. `assetTransferMethod: "permit2"`), a missing `maxTimeoutSeconds` or one above 600 (missing is refused since 0.2.0), or payment
@@ -453,15 +450,14 @@ await botsrated.best("web search", { sort: "price" }); // $0.01
   (the payment may already have settled), so the budget is a hard ceiling.
 - When the guard is registered, it refuses any payment to botsrated.com that the client has not
   reserved or that carries payment extensions, and strips extensions before the scheme signs.
-- `paidCheckAtOrAboveUsd` runs a check only for seller payments at or above that amount: free within
-  the daily quota, then a $0.01 paid check if the client is paid-enabled (skipped otherwise).
-  If the budget is used up, the guard falls back to the free preflight.
+- `paidCheckAtOrAboveUsd` runs a $0.01 check only for seller payments at or above that amount, and only if the client is
+  paid-enabled (skipped otherwise). If the budget is used up, the guard falls back to the preflight facts.
 
 ## Test
 
 ```bash
 npm install && npm test          # unit, C1, privacy and wording tests + real @x402/core/@x402/fetch runs (throwaway key, nothing sent)
-npm run build && node scripts/smoke-free.mjs   # live, free routes only
+npm run build && node scripts/smoke-free.mjs   # live smoke check of the unpaid routes (no payment is made)
 ```
 
 ## Notes
